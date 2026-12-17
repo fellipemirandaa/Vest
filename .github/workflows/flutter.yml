@@ -21,10 +21,23 @@ jobs:
           channel: stable
           cache: true
 
+      # Guarda as dependências do Gradle entre execuções (menos downloads)
+      - uses: gradle/actions/setup-gradle@v4
+
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - run: flutter build apk --release
+
+      # O repositório Maven às vezes responde 429 (muitas requisições):
+      # tenta de novo até 3 vezes, esperando entre as tentativas.
+      - name: flutter build apk --release
+        run: |
+          for i in 1 2 3; do
+            flutter build apk --release && exit 0
+            echo "Tentativa $i falhou; nova tentativa em $((i * 60)) s"
+            sleep $((i * 60))
+          done
+          exit 1
 
       - uses: actions/upload-artifact@v4
         with:
