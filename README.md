@@ -11,6 +11,9 @@ A especificação completa está em `PROMPT.md`.
   de hoje, do total e de cada matéria.
 - **Material**: como é a prova, método de estudo, semana modelo, simulados,
   livros obrigatórios e conteúdos por nível.
+- **Videoaulas**: 220 aulas gratuitas do YouTube, de 136 canais de professores, ligadas aos
+  tópicos do cronograma. Tocar num tópico mostra as aulas, abre o vídeo no app do YouTube e
+  tem um botão de busca para achar mais. Todos os links foram conferidos em dezembro de 2026.
 - **Exercícios**: 33 questões com filtro por matéria e nível, gabarito escondido e
   placar de acertos.
 - O progresso fica salvo no aparelho (shared_preferences).
@@ -19,7 +22,7 @@ A especificação completa está em `PROMPT.md`.
 
 ```bash
 flutter pub get
-flutter test               # 40 testes unitários e de widget
+flutter test               # 49 testes unitários e de widget
 flutter run                # no celular ou emulador conectado
 flutter build apk --release  # gera o APK para Android
 flutter build web --no-web-resources-cdn
