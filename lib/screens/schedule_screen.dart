@@ -2,7 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/schedule.dart';
 import '../data/subjects.dart';
+import '../data/videos.dart';
 import '../logic/progress_store.dart';
+import 'topic_sheet.dart';
 
 class ScheduleScreen extends StatelessWidget {
   const ScheduleScreen({
@@ -115,7 +117,7 @@ class MonthScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 4),
-            Text('Toque num tópico para estudar com o cronômetro.',
+            Text('Toque num tópico para ver as videoaulas ou estudar com o cronômetro.',
                 style: theme.textTheme.bodySmall),
           ];
           for (final s in Subject.values) {
@@ -145,11 +147,22 @@ class MonthScreen extends StatelessWidget {
                         ? const TextStyle(decoration: TextDecoration.lineThrough)
                         : null,
                   ),
-                  trailing: Icon(Icons.play_circle, color: s.color),
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    onStudy(t);
-                  },
+                  trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                    if (videosFor(t).isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: Icon(Icons.ondemand_video, size: 20, color: s.color),
+                      ),
+                    const Icon(Icons.chevron_right),
+                  ]),
+                  onTap: () => showTopicSheet(
+                    context,
+                    topic: t,
+                    onStudy: () {
+                      Navigator.of(context).pop();
+                      onStudy(t);
+                    },
+                  ),
                 ),
               ));
             }

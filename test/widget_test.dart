@@ -66,6 +66,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Leis de Newton'));
     await tester.pumpAndSettle();
+    expect(textOf(tester, 'sheet-title'), 'Leis de Newton');
+    await tester.tap(find.byKey(const Key('sheet-study')));
+    await tester.pumpAndSettle();
     expect(textOf(tester, 'timer-topic'), 'Leis de Newton');
     final chip = tester.widget<ChoiceChip>(find.byKey(const Key('chip-fisica')));
     expect(chip.selected, isTrue);
